@@ -1,0 +1,154 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Enquête terrain usines</title>
+<meta name="claude:search" content="The shop-floor survey shown question by question, exactly as respondents saw it, with the distribution of answers drawn under each question. Switch between French and English and between the three roles (operator, Gap Leader, supervisor). Looks like a questionnaire annotated with bar charts and quotes; a survey results book or codebook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — reference book for colleagues
+   IDEA the questionnaire itself, annotated: each question as asked, its answers drawn beneath
+   PICTURE per question, a five-tone agreement bar (1→5) with its score; per step, a yes/sometimes/no strip
+   COLOUR white canvas, ink black, Forvia blue #0a23ca leading, navy band, orange→blue agreement scale
+   TYPE Outfit (Apax stand-in) light titles + Inter
+   LAYOUT navy hero with key figures; profile questions in two columns; role tabs; one column of step cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f1e);--ink:light-dark(#000,#eef0f6);--soft:light-dark(#4c514d,#b9bfcc);--panel:light-dark(#f5f6f6,#141a2c);--line:light-dark(rgba(102,102,102,.2),rgba(255,255,255,.14));--blue:light-dark(#0a23ca,#7f8cff);--navy:#030723;--s1:#d14120;--s2:#f58c35;--s3:light-dark(#d0d1d2,#4a5060);--s4:#619fd8;--s5:light-dark(#0a23ca,#4f63ff);--head:"Apax","Outfit","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--head);margin:0}
+.bar-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar-top .in{display:flex;align-items:center;gap:14px;height:58px}
+.bar-top svg{height:17px;width:auto;color:light-dark(#0023c9,#fff);flex:none}
+.bar-top .nm{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:24px;overflow:hidden;flex:none}
+.sw button{border:0;background:none;color:var(--soft);font:600 13px Inter,sans-serif;padding:6px 13px;cursor:pointer;min-height:34px}
+.sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+.hero{background:var(--navy);color:#fff;padding-block:44px 76px}
+.hero .tag{font-size:12px;font-weight:600;color:#81cedd}
+.hero h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px;max-width:22ch}
+.hero p{margin:0;max-width:62ch;color:#cfd6ff;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:14px;margin-top:-46px;position:relative}
+.kpi{background:var(--panel);border-radius:8px;padding:18px 20px;border:1px solid var(--line)}
+.kpi.b{background:#0a23ca;border-color:#0a23ca;color:#fff}
+.kpi b{display:block;font:500 34px/1.05 var(--head);color:var(--blue)}.kpi.b b{color:#fff}
+.kpi span{font-size:13px;color:var(--soft)}.kpi.b span{color:#dfe4ff}
+section{padding-block:40px 8px}
+.sh{font-weight:300;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:70ch}
+.grid2{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.q h4{font:500 16px/1.35 var(--head);margin-bottom:4px}
+.q .meta{font-size:12.5px;color:var(--soft);margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
+.row .lb{line-height:1.3}
+.track{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.row .n b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.tabs button{font:500 14px var(--head);border:1px solid var(--blue);color:var(--blue);background:none;border-radius:24px;padding:9px 16px;cursor:pointer;min-height:42px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tabs small{font:500 12px Inter;opacity:.8;margin-left:4px}
+.step{border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.step>header{background:var(--panel);padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.num{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:500 15px var(--head)}
+.step h3{font:500 19px/1.3 var(--head)}
+.step header p{margin:0;font-size:13.5px;color:var(--soft)}
+.step .body{padding:6px 20px 18px}
+.blk{padding-top:14px}
+.blk h5{margin:0 0 8px;font:600 13.5px Inter,sans-serif}
+.blk h5 em{font-style:normal;font-weight:400;color:var(--soft)}
+.gate{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600}
+.gate span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;color:#fff}
+.g-yes{background:var(--blue)}.g-sometimes{background:#619fd8}.g-no{background:var(--s3);color:var(--ink)!important}
+.lk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
+.lk:first-of-type{border-top:0}
+.lk .k{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:var(--panel);font:600 11px Inter;margin-right:6px;color:var(--blue)}
+.st{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.st i{display:block;height:100%}
+.sc{text-align:right;font:500 18px/1 var(--head);color:var(--blue);font-variant-numeric:tabular-nums}
+.sc small{display:block;font:400 11px Inter;color:var(--soft);margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin:4px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:10px;border-radius:2px;display:inline-block}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+blockquote{margin:0;background:var(--panel);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:10px 12px;font-size:13.5px}
+.none{color:var(--soft);font-size:13px}
+.ov{border:1px solid var(--blue);border-radius:8px;padding:6px 20px 18px;margin-bottom:16px}
+.ov h3{font:500 19px var(--head);padding-top:14px}
+.dm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.dm div{border-top:2px solid var(--blue);padding-top:12px}.dm h4{font:500 16px/1.3 var(--head);margin-bottom:6px}.dm p{margin:0;font-size:14px;color:var(--soft)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.cp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--panel);border-radius:8px;padding:14px 16px}.cp .L{grid-row:span 3;width:40px;height:40px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font:500 20px var(--head)}.cp h4{font:500 16px/1.3 var(--head)}.cp .what{grid-column:2/4;font-size:13.5px;margin:0}.cp .q{grid-column:2/4;font-size:12.5px;color:var(--soft);margin:2px 0 0;border:0;padding:0;background:none}.cp .sc{grid-row:1;grid-column:3}
+[hidden]{display:none!important}.gate-w{position:fixed;inset:0;z-index:20;background:var(--navy);color:#fff;display:grid;place-items:center;padding:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gate-w form{width:min(100%,380px);display:grid;gap:12px}.gate-w svg{height:20px;color:#fff;justify-self:start}.gate-w h2{font:300 30px/1.1 var(--head)}.gate-w p{margin:0;color:#cfd6ff;font-size:14px}.gate-w input{font:16px Inter,sans-serif;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:#0d1330;color:#fff}.gate-w button{font:500 15px var(--head);padding:12px;border:0;border-radius:8px;background:#fff;color:#0a23ca;cursor:pointer}.gate-w .err{color:#ffb4a3;min-height:1.2em}
+footer{background:var(--navy);color:#cfd6ff;margin-top:40px;padding-block:28px;font-size:13px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:600px){.row,.lk{grid-template-columns:minmax(0,1fr) 5.2em}.row .track,.lk .st{grid-column:1/-1;grid-row:2}.bar-top .nm{display:none}}
+</style>
+</head><body><div class="gate-w" id="gate"><form id="gf" autocomplete="off"><svg fill="currentColor" role="img" aria-label="FORVIA" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1543 232"> <path fill-rule="evenodd" d="m408.2 231.7c-80.2 0-150.7-31.5-150.7-115.8 0-85.5 72-115.9 150.7-115.9 80.4 0 149.8 31.5 149.8 115.8 0 87.2-73.6 115.9-149.8 115.9zm0-186.8c-62.5 0-92.6 27.6-92.6 70.9 0 42.1 28.1 71 92.6 71 67.3 0 91.9-31.4 91.9-70.9 0-44-29.9-71-91.9-71z"/> <path fill-rule="evenodd" d="m793.9 223.1l-49.3-55.7c-14.1-14.8-16.6-17.4-42.9-17.4h-50.2v67.8q0 1.6-0.6 3.1-0.7 1.4-1.8 2.6-1.1 1.1-2.6 1.7-1.5 0.6-3 0.6h-41.2q-1.6 0-3-0.6-1.5-0.6-2.6-1.8-1.2-1.1-1.8-2.6-0.6-1.4-0.6-3v-194.3c0-2.3 0.5-4.5 1.3-6.6 0.9-2.2 2.2-4.1 3.8-5.7 1.6-1.6 3.5-2.9 5.6-3.8 2.1-0.9 4.4-1.3 6.7-1.4h147.4c56.5 0.1 87.6 25.3 87.6 71.9 0 47.1-39.5 62.9-50.2 66.3l62.4 78.7q0.3 0.4 0.3 0.9 0.1 0.5-0.1 1-0.2 0.5-0.7 0.7-0.4 0.3-0.9 0.3h-57.7q-0.8 0-1.6-0.2-0.9-0.2-1.6-0.5-0.8-0.3-1.5-0.9-0.7-0.5-1.2-1.1zm-5-142.6c0-11.6-6.6-25.4-38.1-25.4h-99.4v50.7h99.4c31.5 0 38.1-13.8 38.1-25.3z"/> <path d="m247.3 14v38.4q0 0.6-0.3 1.2-0.2 0.5-0.6 1-0.5 0.4-1 0.6-0.6 0.3-1.2 0.3l-186.4-0.1c0 8.8 0 12.4 14.1 13.7l112.1 9.9c42.6 3.7 42.6 71.6 0.1 75.4-34.4 3.2-89.2 7.9-106.8 9.4-12.6 1.1-19.5 4.8-19.5 14v40q0 1.6-0.6 3.1-0.6 1.4-1.7 2.5-1.1 1.2-2.6 1.8-1.5 0.6-3.1 0.6h-41.2q-1.6 0-3.1-0.6-1.4-0.7-2.5-1.8-1.1-1.1-1.7-2.6-0.6-1.5-0.5-3v-54.4c0-19.5 6.5-31.9 22-33.4 18.6-1.7 132.9-8.3 132.9-8.3 0.7-0.3 1.4-0.9 1.8-1.6 0.5-0.7 0.7-1.5 0.7-2.3 0-0.9-0.2-1.7-0.7-2.4-0.5-0.7-1.1-1.2-1.9-1.5-0.8-0.4-111.1-5.5-132.1-7.4-18-1.6-22.8-15.2-22.8-33.8v-49.3c0.1-2.3 0.5-4.5 1.4-6.6 0.9-2.2 2.2-4.1 3.8-5.7 1.7-1.6 3.6-2.9 5.7-3.8 2.1-0.8 4.4-1.3 6.7-1.3h221q1.6 0 3 0.6 1.5 0.6 2.6 1.8 1.2 1.1 1.8 2.5 0.6 1.5 0.6 3.1z"/> <path d="m1186.4 6c-2.2 0-4.5 0.5-6.6 1.3-2.1 0.9-4 2.2-5.6 3.8-1.6 1.6-2.9 3.5-3.8 5.6-0.9 2.1-1.3 4.3-1.3 6.6v194.4q0 1.6 0.6 3.1 0.6 1.5 1.7 2.6 1.1 1.1 2.6 1.7 1.4 0.6 3 0.7h41.1q1.6 0 3.1-0.6 1.5-0.7 2.6-1.8 1.1-1.1 1.7-2.6 0.7-1.4 0.7-3v-203.7q0-1.6-0.6-3.1-0.7-1.5-1.8-2.6-1.1-1.1-2.6-1.7-1.4-0.6-3-0.7z"/> <path fill-rule="evenodd" d="m1313.4 223.2q-0.8 0.8-1.7 1.4-1 0.6-2 0.9-1.1 0.3-2.2 0.3h-55.8q-0.5 0-0.9-0.2-0.4-0.3-0.6-0.7-0.3-0.4-0.3-0.8 0-0.5 0.2-0.9l108.8-207.8q1.1-2.1 2.7-3.9 1.7-1.7 3.7-2.9 2.1-1.3 4.4-1.9 2.3-0.7 4.6-0.7h50q1.1 0 2.1 0.3 1.1 0.3 2 0.9 1 0.6 1.7 1.4 0.8 0.8 1.3 1.7l111.4 212.9q0.2 0.4 0.2 0.9 0 0.4-0.3 0.8-0.2 0.4-0.6 0.7-0.4 0.2-0.9 0.2h-32c-4.3 0-8.6-0.6-12.7-1.8-4.1-1.1-8.1-2.9-11.7-5.2-3.7-2.2-7-5-9.9-8.2-2.9-3.2-5.3-6.7-7.3-10.6l-8.1-16.4h-126.1l-18.7 37.7q-0.6 1-1.3 1.9zm126.4-80l-43-87-43.3 87z"/> <path d="m1082.8 10.5q0.5-1 1.3-1.8 0.7-0.9 1.7-1.5 0.9-0.5 2-0.8 1.1-0.4 2.2-0.4h55.8q0.5 0.1 0.9 0.3 0.4 0.2 0.6 0.6 0.3 0.4 0.3 0.9 0 0.4-0.2 0.8l-111.5 212.9q-0.5 1-1.2 1.8-0.8 0.8-1.7 1.3-0.9 0.6-2 0.9-1.1 0.3-2.2 0.3h-49.9q-2.4 0-4.7-0.6-2.3-0.7-4.3-1.9-2-1.2-3.7-3-1.6-1.7-2.7-3.8l-108.8-207.9q-0.2-0.4-0.2-0.8 0.1-0.5 0.3-0.9 0.2-0.4 0.6-0.6 0.4-0.2 0.9-0.3h55.8q1.1 0 2.2 0.3 1 0.4 2 0.9 0.9 0.6 1.7 1.4 0.7 0.9 1.2 1.9l82.2 165z"/> </svg><h2>Enquête terrain usines</h2><p>Document interne FORVIA · accès protégé. Internal document · protected access.</p><label for="pw" class="sr">Mot de passe / Password</label><input id="pw" type="password" placeholder="Mot de passe / Password" required><button type="submit">Ouvrir / Open</button><p class="err" id="ge" aria-live="polite"></p></form></div>
+<header class="bar-top"><div class="in"><svg fill="currentColor" role="img" aria-label="FORVIA" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1543 232"> <path fill-rule="evenodd" d="m408.2 231.7c-80.2 0-150.7-31.5-150.7-115.8 0-85.5 72-115.9 150.7-115.9 80.4 0 149.8 31.5 149.8 115.8 0 87.2-73.6 115.9-149.8 115.9zm0-186.8c-62.5 0-92.6 27.6-92.6 70.9 0 42.1 28.1 71 92.6 71 67.3 0 91.9-31.4 91.9-70.9 0-44-29.9-71-91.9-71z"/> <path fill-rule="evenodd" d="m793.9 223.1l-49.3-55.7c-14.1-14.8-16.6-17.4-42.9-17.4h-50.2v67.8q0 1.6-0.6 3.1-0.7 1.4-1.8 2.6-1.1 1.1-2.6 1.7-1.5 0.6-3 0.6h-41.2q-1.6 0-3-0.6-1.5-0.6-2.6-1.8-1.2-1.1-1.8-2.6-0.6-1.4-0.6-3v-194.3c0-2.3 0.5-4.5 1.3-6.6 0.9-2.2 2.2-4.1 3.8-5.7 1.6-1.6 3.5-2.9 5.6-3.8 2.1-0.9 4.4-1.3 6.7-1.4h147.4c56.5 0.1 87.6 25.3 87.6 71.9 0 47.1-39.5 62.9-50.2 66.3l62.4 78.7q0.3 0.4 0.3 0.9 0.1 0.5-0.1 1-0.2 0.5-0.7 0.7-0.4 0.3-0.9 0.3h-57.7q-0.8 0-1.6-0.2-0.9-0.2-1.6-0.5-0.8-0.3-1.5-0.9-0.7-0.5-1.2-1.1zm-5-142.6c0-11.6-6.6-25.4-38.1-25.4h-99.4v50.7h99.4c31.5 0 38.1-13.8 38.1-25.3z"/> <path d="m247.3 14v38.4q0 0.6-0.3 1.2-0.2 0.5-0.6 1-0.5 0.4-1 0.6-0.6 0.3-1.2 0.3l-186.4-0.1c0 8.8 0 12.4 14.1 13.7l112.1 9.9c42.6 3.7 42.6 71.6 0.1 75.4-34.4 3.2-89.2 7.9-106.8 9.4-12.6 1.1-19.5 4.8-19.5 14v40q0 1.6-0.6 3.1-0.6 1.4-1.7 2.5-1.1 1.2-2.6 1.8-1.5 0.6-3.1 0.6h-41.2q-1.6 0-3.1-0.6-1.4-0.7-2.5-1.8-1.1-1.1-1.7-2.6-0.6-1.5-0.5-3v-54.4c0-19.5 6.5-31.9 22-33.4 18.6-1.7 132.9-8.3 132.9-8.3 0.7-0.3 1.4-0.9 1.8-1.6 0.5-0.7 0.7-1.5 0.7-2.3 0-0.9-0.2-1.7-0.7-2.4-0.5-0.7-1.1-1.2-1.9-1.5-0.8-0.4-111.1-5.5-132.1-7.4-18-1.6-22.8-15.2-22.8-33.8v-49.3c0.1-2.3 0.5-4.5 1.4-6.6 0.9-2.2 2.2-4.1 3.8-5.7 1.7-1.6 3.6-2.9 5.7-3.8 2.1-0.8 4.4-1.3 6.7-1.3h221q1.6 0 3 0.6 1.5 0.6 2.6 1.8 1.2 1.1 1.8 2.5 0.6 1.5 0.6 3.1z"/> <path d="m1186.4 6c-2.2 0-4.5 0.5-6.6 1.3-2.1 0.9-4 2.2-5.6 3.8-1.6 1.6-2.9 3.5-3.8 5.6-0.9 2.1-1.3 4.3-1.3 6.6v194.4q0 1.6 0.6 3.1 0.6 1.5 1.7 2.6 1.1 1.1 2.6 1.7 1.4 0.6 3 0.7h41.1q1.6 0 3.1-0.6 1.5-0.7 2.6-1.8 1.1-1.1 1.7-2.6 0.7-1.4 0.7-3v-203.7q0-1.6-0.6-3.1-0.7-1.5-1.8-2.6-1.1-1.1-2.6-1.7-1.4-0.6-3-0.7z"/> <path fill-rule="evenodd" d="m1313.4 223.2q-0.8 0.8-1.7 1.4-1 0.6-2 0.9-1.1 0.3-2.2 0.3h-55.8q-0.5 0-0.9-0.2-0.4-0.3-0.6-0.7-0.3-0.4-0.3-0.8 0-0.5 0.2-0.9l108.8-207.8q1.1-2.1 2.7-3.9 1.7-1.7 3.7-2.9 2.1-1.3 4.4-1.9 2.3-0.7 4.6-0.7h50q1.1 0 2.1 0.3 1.1 0.3 2 0.9 1 0.6 1.7 1.4 0.8 0.8 1.3 1.7l111.4 212.9q0.2 0.4 0.2 0.9 0 0.4-0.3 0.8-0.2 0.4-0.6 0.7-0.4 0.2-0.9 0.2h-32c-4.3 0-8.6-0.6-12.7-1.8-4.1-1.1-8.1-2.9-11.7-5.2-3.7-2.2-7-5-9.9-8.2-2.9-3.2-5.3-6.7-7.3-10.6l-8.1-16.4h-126.1l-18.7 37.7q-0.6 1-1.3 1.9zm126.4-80l-43-87-43.3 87z"/> <path d="m1082.8 10.5q0.5-1 1.3-1.8 0.7-0.9 1.7-1.5 0.9-0.5 2-0.8 1.1-0.4 2.2-0.4h55.8q0.5 0.1 0.9 0.3 0.4 0.2 0.6 0.6 0.3 0.4 0.3 0.9 0 0.4-0.2 0.8l-111.5 212.9q-0.5 1-1.2 1.8-0.8 0.8-1.7 1.3-0.9 0.6-2 0.9-1.1 0.3-2.2 0.3h-49.9q-2.4 0-4.7-0.6-2.3-0.7-4.3-1.9-2-1.2-3.7-3-1.6-1.7-2.7-3.8l-108.8-207.9q-0.2-0.4-0.2-0.8 0.1-0.5 0.3-0.9 0.2-0.4 0.6-0.6 0.4-0.2 0.9-0.3h55.8q1.1 0 2.2 0.3 1 0.4 2 0.9 0.9 0.6 1.7 1.4 0.7 0.9 1.2 1.9l82.2 165z"/> </svg><span class="nm" id="nm"></span><div class="sw" role="group" aria-label="Langue / Language"><button data-l="fr">FR</button><button data-l="en">EN</button></div></div></header>
+<div class="hero"><div class="in"><div class="tag" id="htag"></div><h1 id="h1"></h1><p id="lead"></p></div></div>
+<div class="in"><div class="kpis" id="kpis"></div></div>
+<main class="in">
+<section><h2 class="sh" id="dT"></h2><div class="dm"><div><h4 id="d1t"></h4><p id="d1"></p></div><div><h4 id="d2t"></h4><p id="d2"></p></div><div><h4 id="d3t"></h4><p id="d3"></p></div><div><h4 id="d4t"></h4><p id="d4"></p></div></div></section>
+<section><h2 class="sh" id="cT"></h2><p class="sub" id="cS"></p><div class="cs" id="castle"></div></section>
+<section><h2 class="sh" id="pT"></h2><p class="sub" id="pS"></p><div class="grid2" id="prof"></div></section>
+<section><h2 class="sh" id="rT"></h2><p class="sub" id="rS"></p><div class="tabs" id="tabs" role="group"></div><div id="role"></div></section>
+<section><h2 class="sh" id="sT"></h2><div class="grid2" id="stay"></div></section>
+</main>
+<footer><div class="in" id="foot"></div></footer>
+<script src="data.enc.js"></script>
+<script>
+async function unlock(pw){const E=window.SURVEY_ENC,b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(E.s),iterations:E.it,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(E.iv)},k,b(E.ct))));}
+document.getElementById('gf').addEventListener('submit',async e=>{e.preventDefault();const ge=document.getElementById('ge');ge.textContent='…';
+try{const D=await unlock(document.getElementById('pw').value);try{sessionStorage.setItem('fvpw',document.getElementById('pw').value)}catch(x){}document.getElementById('gate').hidden=true;start(D)}catch(x){ge.textContent='Mot de passe incorrect / Wrong password'}});
+(async()=>{let p=null;try{p=sessionStorage.getItem('fvpw')}catch(x){}if(p){try{const D=await unlock(p);document.getElementById('gate').hidden=true;start(D)}catch(x){}}})();
+function start(D){
+const U={
+fr:{cT:"Le cadre CASTLE",cS:"Plutôt que de demander « êtes-vous satisfait ? », CASTLE découpe l’expérience en six piliers. On voit ainsi d’où viennent la satisfaction ou l’insatisfaction. Les six mêmes affirmations sont posées à chaque étape de la journée, notées de 1 à 5. Le score indiqué ici regroupe toutes les étapes des trois métiers.",cL:"Affirmation posée",cA:"score global /100",dT:"La démarche",d1t:"Pourquoi ce questionnaire",d1:"Recueillir les retours des équipes de façon structurée pour compléter les observations terrain. L’objectif : objectiver les perceptions et repérer les principaux axes d’amélioration, au-delà de quelques usines visitées.",d2t:"Ce qu’on a cherché à savoir",d2:"Aller plus loin qu’un niveau de satisfaction. Chaque étape de la journée est notée sur six dimensions : trouver l’information, se passer de contournements, satisfaction, temps, apprentissage et reprise après une erreur. On demande aussi quels outils servent vraiment et quel obstacle freine le plus, pour comprendre les frictions et leurs causes sur le terrain.",d3t:"Comment",d3:"Un parcours par métier (opérateur·rice, Gap Leader, superviseur·se), environ 10 minutes, anonyme, en 8 langues. Il porte sur les outils utilisés aujourd’hui, MII en particulier, pas sur MES X.0.",d4t:"Ce que vous trouverez ici",d4:"Une vision générale de ce qui est ressorti du terrain : chaque question telle qu’elle a été posée, avec la répartition des réponses dessous et des exemples de réponses libres traduites.",nm:'Survey L3 · questions et réponses',htag:'Survey L3 · Shop-floor',h1:'Enquête terrain : retour sur l’expérience des métiers en usine',lead:'Chaque question telle que les répondants l’ont vue, avec la répartition des réponses dessous. Expérience actuelle avec les outils existants (MII notamment), pas MES X.0.',k1:'questionnaires analysés',k3:'usines représentées',per:'Collecte',pT:'Profil des répondants',pS:'Questions communes, posées à tout le monde au début du questionnaire.',rT:'Les étapes, métier par métier',rS:'Chaque métier a son propre parcours. Pour chaque étape : la réalise-t-on, l’accord avec les six affirmations (1 = pas du tout d’accord, 5 = tout à fait d’accord), les outils utilisés et les obstacles cités.',step:'Étape',resp:'réponses',multi:'plusieurs réponses possibles',base:'répondants',score:'score /100',nost:'Personne n’a noté cette étape.',free:'réponses libres',ex:'exemples traduits',nov:'Pas de réponse libre traduite pour cette étape.',sT:'Fin du questionnaire',ques:'Q',foot1:'Lecture : score sur 100 = (moyenne des notes − 1) × 25. Les pourcentages se rapportent aux répondants du métier qui ont répondu à la question. Les questionnaires de test et les réponses écartées après contrôle qualité ne sont pas comptés.',foot2:'Verbatims anonymes, traduits en français et en anglais. Les coordonnées laissées par les volontaires ne sont pas affichées. Document interne.',foot3:'Réalisé par Thiga pour FORVIA · données au '},
+en:{cT:"The CASTLE framework",cS:"Instead of asking “are you satisfied?”, CASTLE breaks the experience into six pillars. This shows where satisfaction or dissatisfaction comes from. The same six statements are asked at every step of the day, rated from 1 to 5. The score shown here combines every step of the three roles.",cL:"Statement asked",cA:"overall score /100",dT:"The approach",d1t:"Why this survey",d1:"To gather the teams’ feedback in a structured way that complements field observation. The aim: make perceptions measurable and spot the main areas for improvement, beyond the few plants we visited.",d2t:"What we wanted to learn",d2:"To go further than a satisfaction score. Each step of the working day is rated on six dimensions: finding information, working without workarounds, satisfaction, time, learning and recovering from an error. We also asked which tools are really used and what the main obstacle is, to understand frictions and their causes on the shop floor.",d3t:"How",d3:"One path per role (operator, Gap Leader, supervisor), about 10 minutes, anonymous, in 8 languages. It covers the tools used today, MII in particular, not MES X.0.",d4t:"What you will find here",d4:"An overall view of what came out of the shop floor: every question as it was asked, with the spread of answers underneath and examples of translated open answers.",nm:'Survey L3 · questions and answers',htag:'Survey L3 · Shop-floor',h1:'Field survey: how plant roles experience their work',lead:'Every question as respondents saw it, with the spread of answers underneath. Current experience with today’s tools (MII in particular), not MES X.0.',k1:'questionnaires analysed',k3:'plants represented',per:'Collection',pT:'Who answered',pS:'Common questions, asked to everyone at the start of the questionnaire.',rT:'The steps, role by role',rS:'Each role has its own path. For each step: is it done, agreement with the six statements (1 = strongly disagree, 5 = strongly agree), tools used and obstacles mentioned.',step:'Step',resp:'responses',multi:'several answers allowed',base:'respondents',score:'score /100',nost:'Nobody rated this step.',free:'open answers',ex:'translated examples',nov:'No translated open answer for this step.',sT:'End of the questionnaire',ques:'Q',foot1:'How to read: score out of 100 = (mean rating − 1) × 25. Percentages are of the role’s respondents who answered the question. Test questionnaires and responses removed after quality checks are not counted.',foot2:'Anonymous quotes, translated into French and English. Contact details left by volunteers are not shown. Internal document.',foot3:'Made by Thiga for FORVIA · data as of '}};
+let lang=location.hash==='#en'?'en':'fr',role=D.roles[0].id;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=o=>o?(o[lang]||o.en||o.fr||''):'';
+const nf=n=>n.toLocaleString(lang==='fr'?'fr-FR':'en-GB');
+const pct=(n,b)=>b?Math.round(100*n/b):0;
+const SC=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+const fmtD=s=>new Date(s+'T12:00:00').toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'});
+function bars(opts,base){const mx=Math.max(1,...opts.map(o=>o.n));return opts.map(o=>`<div class="row"><span class="lb">${esc(t(o.l))}</span><span class="track"><i style="width:${(100*o.n/mx).toFixed(1)}%"></i></span><span class="n"><b>${pct(o.n,base)}%</b> · ${o.n}</span></div>`).join('')}
+function qcard(i,q,opts,base,multi){return `<div class="q"><h4>${U[lang].ques}${i}. ${esc(t(q))}</h4><div class="meta">${nf(base)} ${U[lang].base}${multi?' · '+U[lang].multi:''}</div>${bars(opts,base)}</div>`}
+function lik(label,k,d){const n=d.reduce((a,b)=>a+b,0);if(!n)return '';const m=d.reduce((a,c,i)=>a+c*(i+1),0)/n;const sc=Math.round((m-1)*25);
+ return `<div class="lk"><span>${k?`<span class="k">${esc(k)}</span>`:''}${esc(label)}</span><span class="st" title="${d.join(' / ')}">${d.map((c,i)=>c?`<i style="width:${(100*c/n).toFixed(1)}%;background:${SC[i]}"></i>`:'').join('')}</span><span class="sc">${sc}<small>n=${n}</small></span></div>`}
+function legend(){return `<div class="legend">${[1,2,3,4,5].map(i=>`<span><i style="background:${SC[i-1]}"></i>${i}${i==1?' · '+esc(t(D.scale.min)):i==5?' · '+esc(t(D.scale.max)):''}</span>`).join('')}</div>`}
+function quotes(v){return v.vs.length?`<div class="quotes">${v.vs.map(x=>`<blockquote>${esc(t(x))}</blockquote>`).join('')}</div>`:`<p class="none">${U[lang].nov}</p>`}
+function renderRole(){const u=U[lang],R=D.roles.find(r=>r.id===role);
+ $('tabs').innerHTML=D.roles.map(r=>`<button data-r="${r.id}" aria-pressed="${r.id===role}">${esc(t(r.l))}<small>${r.n}</small></button>`).join('');
+ let h=`<div class="grid2" style="margin-bottom:18px">${R.quals.map((q,i)=>qcard(i+1,q.q,q.o,q.base,false)).join('')}</div>`;
+ h+=R.steps.map((s,i)=>{const gb=Object.values(s.gate).reduce((a,b)=>a+b,0);
+  const g=D.gateO.map(o=>{const n=s.gate[o.v]||0;return n?`<span class="g-${o.v}" style="width:${pct(n,gb)}%" title="${esc(t(o.l))} ${n}">${pct(n,gb)>=16?esc(t(o.l))+' '+pct(n,gb)+'%':''}</span>`:''}).join('');
+  const lks=D.stmts.map(x=>lik(t(x.l),x.k,s.stm[x.id])).join('');
+  return `<article class="step"><header><span class="num">${i+1}</span><h3>${esc(t(s.t))}</h3><p>${esc(t(s.c))}</p></header><div class="body">
+  <div class="blk"><h5>${esc(t(D.gateQ))} <em>· ${gb} ${u.resp}</em></h5><div class="gate">${g}</div></div>
+  <div class="blk"><h5>${esc(t(D.stmtQ))}</h5>${lks?legend()+lks:`<p class="none">${u.nost}</p>`}</div>
+  ${s.tb?`<div class="blk"><h5>${esc(t(D.toolsQ))} <em>· ${s.tb} ${u.resp} · ${u.multi}</em></h5>${bars(s.tools,s.tb)}</div>`:''}
+  <div class="blk"><h5>${esc(t(D.openQ))} <em>· ${s.nv} ${u.free}${s.vs.length?' · '+u.ex:''}</em></h5>${quotes(s)}</div></div></article>`}).join('');
+ h+=`<div class="ov"><h3>${esc(t(D.overallT))}</h3><div class="blk">${legend()}${R.overall.map(o=>lik(t(o.l),'',o.d)).join('')}</div><div class="blk"><h5>${esc(t(D.changeQ))} <em>· ${R.chg.nv} ${u.free}${R.chg.vs.length?' · '+u.ex:''}</em></h5>${quotes(R.chg)}</div></div>`;
+ $('role').innerHTML=h}
+function castle(){const u=U[lang],P=lang==='fr'?PF:PE;$('castle').innerHTML=D.stmts.map(x=>{const d=[0,0,0,0,0];D.roles.forEach(r=>r.steps.forEach(s=>(s.stm[x.id]||[]).forEach((c,i)=>d[i]+=c)));const n=d.reduce((a,b)=>a+b,0),m=d.reduce((a,c,i)=>a+c*(i+1),0)/n;return `<div class="cp"><span class="L">${esc(x.k)}</span><h4>${esc(P[x.id][0])}</h4><span class="sc">${Math.round((m-1)*25)}<small>${u.cA}</small></span><p class="what">${esc(P[x.id][1])}</p><p class="q">${u.cL} : « ${esc(t(x.l))} »</p></div>`}).join('')}
+const PF={"c": ["Charge cognitive", "Trouver l’information sans la chercher"], "a": ["Adaptabilité", "Faire le travail avec les outils officiels, sans contournement"], "s": ["Satisfaction", "Le ressenti sur la façon dont l’étape se déroule"], "t": ["Temps", "Un temps jugé raisonnable pour l’étape"], "l": ["Apprentissage", "La facilité à apprendre comment faire"], "e": ["Erreurs", "L’aide du système pour se remettre d’une erreur ou d’un blocage"]},PE={"c": ["Cognitive load", "Finding information without searching for it"], "a": ["Adaptability", "Doing the job with the official tools, without workarounds"], "s": ["Satisfaction", "How people feel about the way the step goes"], "t": ["Time", "Time judged reasonable for the step"], "l": ["Learnability", "How easy it is to learn how to do it"], "e": ["Errors", "How well the system helps recover from an error or a blocker"]};
+function render(){const u=U[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ ['nm','htag','h1','lead','pT','pS','rT','rS','sT','dT','d1t','d1','d2t','d2','d3t','d3','d4t','d4','cT','cS'].forEach(k=>$(k).textContent=u[k]);
+ const plants=D.screeners.find(s=>s.id==='plant').o.filter(o=>o.v!=='other').length;
+ $('kpis').innerHTML=`<div class="kpi b"><b>${nf(D.n)}</b><span>${u.k1}</span></div>`+D.roles.map(r=>`<div class="kpi"><b>${r.n}</b><span>${esc(t(r.l))}</span></div>`).join('')+`<div class="kpi"><b>${plants}</b><span>${u.k3}</span></div><div class="kpi"><b style="font-size:22px;line-height:1.5">${fmtD(D.from)} → ${fmtD(D.to)}</b><span>${u.per}</span></div>`;
+ $('prof').innerHTML=D.screeners.map((s,i)=>qcard(i+1,s.q,s.o,s.base,s.multi)).join('');
+ $('stay').innerHTML=qcard(1,D.stay.q,D.stay.o,D.stay.o.reduce((a,o)=>a+o.n,0),false);
+ $('foot').innerHTML=`<p>${u.foot1}</p><p>${u.foot2}</p><p>${u.foot3}${fmtD(D.to)}</p>`;
+ castle();renderRole()}
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{history.replaceState(null,'','#'+lang)}catch(e){}render()}));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;role=b.dataset.r;renderRole()});
+addEventListener('hashchange',()=>{const l=location.hash==='#en'?'en':'fr';if(l!==lang){lang=l;render()}});
+render();
+}
+</script></body></html>
